@@ -948,8 +948,8 @@ async function boot(){
  const h=await savedRoot();
  if(h){ST.root=h;ST.mode='fs';if(await hasPerm(h,false))return loadScreen();
   return startBox(`<div class="card gold" style="margin-top:20px"><div class="row"><div><div style="font-size:20px;font-weight:700">Continue with “${esc(h.name)}”</div><small>Edge asks once per session to allow the tracker folder. One click and you carry on.</small></div><span class="sp"></span>${B('▶ Continue','allowRoot','p')}</div></div><div class="row" style="margin-top:14px"><small class="muted">Folder moved or renamed? ${B('Choose it again','pickRoot','s')}</small></div>`)}
- startBox(`<h3 style="margin-top:22px">First time on this computer</h3><p>Choose the folder <b>MEP Technical Tracker</b> in your OneDrive (the folder where this file is). Edge opens a window: select the folder, then click <b>Allow</b>. This is needed only once on each computer.</p>
- <div class="card gold">${B('Choose the tracker folder','pickRoot','p')}<div class="muted" style="margin-top:6px">No folder yet? Create a folder named “MEP Technical Tracker” in OneDrive, put this file in it, then choose it here.</div></div>
+ startBox(`<h3 style="margin-top:22px">First time on this computer</h3><p>Choose the folder <b>MEP Technical Tracker</b> in your OneDrive. For team work, everyone chooses the same shared folder (synced to their PC by OneDrive). Edge opens a window: select the folder, then click <b>Allow</b>. This is needed only once on each computer.</p>
+ <div class="card gold">${B('Choose the tracker folder','pickRoot','p')}<div class="muted" style="margin-top:6px">No folder yet? Create a folder named “MEP Technical Tracker” in OneDrive, share it with your colleagues (Can edit), then choose it here.</div></div>
  <div class="row" style="margin-top:10px">${B('Use without a folder (browser only)','useIdb','s')}</div>`)}
 ACT.allowRoot=async()=>{if(await hasPerm(ST.root,true))loadScreen();else toast('Permission was not given')};
 ACT.pickRoot=async()=>{try{ST.root=await pickRoot();ST.mode='fs';loadScreen()}catch(e){if(e.name!=='AbortError')toast('Folder not opened: '+e.message,5000)}};
